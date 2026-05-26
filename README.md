@@ -1,6 +1,6 @@
-# todo_app
+# NotesApp/TodoApp
 
-A new Flutter project.
+For now it's a note app which has a checkbox, in the future i'd want to make the types of notes you can choose like Lists Notes, Normal reminder Notes, and Todo Notes. The idea just came to me as I was coding it :p (Was originally just a simple TodoAPP)
 
 ## Getting Started
 
