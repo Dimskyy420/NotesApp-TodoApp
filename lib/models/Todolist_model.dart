@@ -1,13 +1,30 @@
 class TodolistModel {
-  final String id;
+  final int? id;
   String TaskTitle;
   String TaskBody;
   bool TaskComplete;
 
   TodolistModel({
-    String? id,
+    this.id,
     required this.TaskTitle,
     required this.TaskBody,
     this.TaskComplete = false,
-  }) : id = id ?? DateTime.now().microsecondsSinceEpoch.toString();
+  });
+
+   factory TodolistModel.fromJson(Map<String, dynamic> json) {
+    return TodolistModel(
+      id: json['id'],
+      TaskTitle: json['title'],
+      TaskBody: json['body'],
+      TaskComplete: json['is_complete'] == 1 || json['is_complete'] == true,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'title': TaskTitle,
+      'body': TaskBody,
+      'is_complete': TaskComplete,
+    };
+  }
 }

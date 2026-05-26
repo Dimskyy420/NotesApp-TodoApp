@@ -17,6 +17,7 @@ class _MyHomeState extends State<MyHomePage> {
   void initState() {
     super.initState();
     _controller.addListener(() => setState(() {}));
+    _controller.fetchNotes(); 
   }
 
   void _navigateToCreate() {
@@ -81,7 +82,7 @@ class _MyHomeState extends State<MyHomePage> {
               crossAxisSpacing: 10,
               itemCount: _controller.todoList.length,
               itemBuilder: (context, index) => Dismissible(
-               key: Key(_controller.todoList[index].id),
+               key: Key(_controller.todoList[index].id.toString()),
                 direction: DismissDirection.endToStart,
                 background: Container(
                   alignment: Alignment.centerRight,
